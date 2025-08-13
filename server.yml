@@ -1,0 +1,34 @@
+base-url: http://notif.cote.ws
+listen-http: ":40714"
+
+attachment-cache-dir: /var/www/ntfy
+attachment-total-size-limit: "1G"
+attachment-file-size-limit: "400M"
+attachment-expiry-duration: "3h"
+
+auth-file: /var/lib/ntfy/user.db
+auth-default-access: "read-only"
+
+behind-proxy: true
+
+auth-users:
+  - "admin:$2a$12$OATi.SJwtuk.H83Kh2UlcOM0Xf.wvQB4.VJR50CKDnyPbvkw2RurS:admin"
+  - "bot:$2a$12$jSXY9qXhD5wU5TV60lyrpe/eHimnsNirDY/ygpUD.rUtGHPCIYXP6:user"
+  - "prabesh:$2a$12$b7pDAYB/Wkt7XosLvzSnM.e8gMa5mMDlYVU5oEMKun3k0likM6Z/G:user"
+  - "k:$2a$12$ZJ6TXtbpBpv2S5OEYbp1ReXYoTHiPvNnND90lzj8I71kiH5AwAiYq:user"
+  - "lrc-bot:$2a$12$m8BgC5yNSfGj7aNVL5JrMOboUzJtIuiCExBRDIoqNiB5CKLDDTDQK:user"
+  - "yag:$2a$12$LW/gZNODj7C6eWNiK0HWe.7ATyv9ToXDA1HUzuJi52sNtRj.8QN1u:user"
+  - "yag-bot:$2a$12$p6YSBaOZ0lVJlA1KhoKkIOHcSgLpA7KDwe8b8xQyoRgJ4r0xkidRW:user"
+
+auth-access:
+  - "bot:*:rw"
+  - "prabesh:us:rw"
+  - "k:us:rw"
+  - "*:us:none"
+  - "bot:us:none"
+  - "lrc-bot:selflrc:rw"
+  - "yag-bot:yag:rw"
+  - "yag:yag:ro"
+  - "*:yag:none"
+  - "prabesh:serv:ro"
+  - "*:serv:deny"
